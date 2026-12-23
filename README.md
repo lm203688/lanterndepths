@@ -56,7 +56,7 @@ python3 tools/check_copy.py && python3 tools/check_contrast.py && python3 tools/
 - Landing: https://lm203688.github.io/lanterndepths/
 - Privacy: https://lm203688.github.io/lanterndepths/privacy.html
 - Support: https://lm203688.github.io/lanterndepths/support.html
-- App Store: link is added to RELEASE_STATUS.md once the App Store Connect record is created.
+- App Store: https://apps.apple.com/app/id6851038976 - listed as **Lantern Depths: No Guess** (App Apple ID 6851038976)
 
 ## License
 
