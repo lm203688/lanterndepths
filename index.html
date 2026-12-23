@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Lantern Depths — a no-guess minesweeper roguelite. Read the stones, pin the gloom and spend Sonar across three Acts and nine certified vaults. Offline, premium on iPhone and iPad.">
+<title>Lantern Depths — A No-Guess Vault Roguelite</title>
+<style>
+  @font-face { font-family:"Lantern Lato"; src:url("assets/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Lantern Lato"; src:url("assets/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Lantern Lato"; src:url("assets/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  :root { --bg:#071018; --bg2:#123040; --bg3:#04090f; --panel:rgba(12,28,40,.84); --line:rgba(255,200,87,.24);
+    --gold:#ffc857; --coral:#ff6b6b; --ivory:#f2ead8; --muted:#9ab0bc; --teal:#4fd1c5; --violet:#c084fc; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ivory); font-family:"Lantern Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(820px 560px at 80% 4%, rgba(79,209,197,.16), transparent 65%),
+    radial-gradient(700px 520px at 8% 32%, rgba(192,132,252,.12), transparent 65%),
+    radial-gradient(900px 620px at 50% 92%, rgba(255,200,87,.10), transparent 68%),
+    linear-gradient(180deg, #071018 0%, #123040 52%, #04090f 100%); }
+  .ring-wrap { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; background:
+    radial-gradient(circle at 50% -14%, transparent 0 280px, rgba(255,200,87,.12) 280px 282px, transparent 283px 420px, rgba(79,209,197,.10) 420px 422px, transparent 423px 560px, rgba(255,200,87,.07) 560px 562px, transparent 563px 700px, rgba(192,132,252,.05) 700px 702px, transparent 703px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(7,16,24,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.09em; color:var(--ivory); }
+  .brand img { width:36px; height:36px; border-radius:10px; box-shadow:0 0 16px rgba(255,200,87,.35); }
+  .brand span small { display:block; font-size:10px; letter-spacing:.24em; color:var(--gold); font-weight:600; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; letter-spacing:.08em; }
+  nav.top a { color:var(--muted); text-transform:uppercase; font-weight:700; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:76px 22px 54px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+  .kicker::before { content:""; width:28px; height:2px; background:linear-gradient(90deg, var(--gold), var(--teal)); }
+  h1.title { margin:16px 0 6px; font-size:clamp(50px,8vw,94px); line-height:.94; letter-spacing:.03em; font-weight:900; color:#fff8e8; text-shadow:0 0 34px rgba(79,209,197,.28), 0 4px 0 rgba(0,0,0,.35); }
+  .title em { display:block; font-style:normal; font-size:clamp(17px,2.5vw,26px); letter-spacing:.42em; color:var(--gold); margin-top:12px; text-shadow:0 0 18px rgba(255,200,87,.35); }
+  .subtitle { margin:14px 0 14px; font-size:clamp(16px,2vw,20px); font-weight:600; letter-spacing:.06em; color:#eadfce; }
+  .lede { margin:0 0 24px; max-width:580px; color:#cfe0e6; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(12,28,40,.72); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#e8f0ef; }
+  .chips li.p { border-color:rgba(255,200,87,.58); color:#ffe6a8; } .chips li.c { border-color:rgba(79,209,197,.5); color:#bdf4ea; } .chips li.v { border-color:rgba(192,132,252,.5); color:#e3d2ff; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:linear-gradient(135deg, #ffc857, #ff9f68); color:#17120a; box-shadow:0 0 28px rgba(255,200,87,.26); }
+  .btn.ghost { color:var(--teal); border-color:rgba(79,209,197,.5); background:rgba(79,209,197,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:8% -5%; border-radius:50%; background:radial-gradient(circle, rgba(255,200,87,.24), rgba(79,209,197,.12) 52%, transparent 72%); filter:blur(22px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:18px; border:2px solid rgba(255,200,87,.55); box-shadow:0 0 0 1px rgba(79,209,197,.28), 0 22px 54px rgba(0,0,0,.62), 0 0 44px rgba(255,200,87,.18); }
+  .hero-art img.shift { margin-bottom:34px; }
+  section { padding:56px 0; }
+  .section-head { margin-bottom:26px; }
+  .section-head .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--teal); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.2vw,46px); line-height:1.06; letter-spacing:.02em; font-weight:900; color:#fff6e4; }
+  .section-head p { margin:0; color:var(--muted); max-width:800px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold); } .loop .panel p { margin:0; color:#cfe0e6; font-size:15px; }
+  .loop .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1px solid rgba(79,209,197,.55); color:var(--teal); font-weight:800; margin-bottom:10px; background:rgba(79,209,197,.08); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .split.rev .copy { order:2; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff6e4; }
+  .copy p { color:#cfe0e6; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#cfe0e6; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold); }
+  .copy .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--teal); }
+  .phone { width:min(330px,72vw); margin:0 auto; border-radius:30px; padding:9px; border:1px solid rgba(255,200,87,.6); background:linear-gradient(180deg, rgba(18,40,54,.96), rgba(4,9,15,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(79,209,197,.16); }
+  .phone img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid rgba(4,9,15,.9); }
+  .relic-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:16px; }
+  .relic { border:1px solid var(--line); background:rgba(9,22,32,.74); border-radius:12px; padding:10px 12px; font-size:13px; color:#cfe0e6; }
+  .relic span { display:block; color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; } .relic b { color:#ffe6a8; font-size:14px; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); border-radius:14px; background:rgba(9,22,32,.62); }
+  .stat b { display:block; font-size:30px; color:var(--gold); line-height:1; } .stat span { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(9,22,32,.64); border-radius:16px; padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border-radius:11px; } .gallery figcaption { padding:8px 4px 3px; font-size:13px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#cfe0e6; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:640px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#e6ecde; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:46px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .split.rev .copy { order:0; } .relic-grid { grid-template-columns:1fr; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:12px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body id="top">
+<div class="bg-wrap"></div>
+<div class="ring-wrap"></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><img src="web/icon.png" alt="Lantern Depths lantern icon"><span>LANTERN DEPTHS<small>NO-GUESS VAULT ROGUELITE</small></span></a>
+  <nav class="top"><a href="#loop">Loop</a><a href="#fair">No-Guess</a><a href="#relics">Relics</a><a href="#modes">Modes</a><a href="#gallery">Gallery</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</div></header>
+
+<section class="hero wrap" style="padding-left:0;padding-right:0;">
+  <div>
+    <span class="kicker">Premium offline puzzle roguelite</span>
+    <h1 class="title">LANTERN<br>DEPTHS<em>NO-GUESS VAULT</em></h1>
+    <p class="subtitle">Dig by logic. Light the dark.</p>
+    <p class="lede">Nine drowned vaults. Three lantern-bearers. One rule: every board can be finished by counting. Read the numbers, pin the gloom, and spend Sonar only when the count stalls. Every clear hands you a relic; every descent feeds permanent Charms.</p>
+    <ul class="chips">
+      <li class="p">Every vault certified no-guess</li>
+      <li class="c">9 vaults · 3 Acts</li>
+      <li class="v">10 relics · 6 Charms</li>
+      <li>Offline · No ads · No in-app purchases</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#loop">See how it plays</a>
+      <a class="btn ghost" href="support.html">Support</a>
+      <span class="soon">iPhone &amp; iPad · Premium buyout</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img class="shift" src="web/shots/shot-01.jpg" alt="Lantern Depths title screen with glowing gold lantern emblem">
+    <img src="web/shots/shot-04.jpg" alt="Act III Crown Antechamber with an 8 by 8 no-guess board and a pinned gloom tile">
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The loop</div>
+      <h2>READ. PIN. DESCEND.</h2>
+      <p>Minesweeper grew a dungeon. Each vault is a compact board of stone and gloom. There is no timer and no coin flip — just the next deduction and the next choice.</p>
+    </div>
+    <div class="loop">
+      <div class="panel"><span class="num">1</span><h3>Read the stones</h3><p>Tap a covered tile to dig. A number counts the gloom tiles touching it. Empty stone opens its neighbors for free, so one good count clears a whole room.</p></div>
+      <div class="panel"><span class="num">2</span><h3>Pin the gloom</h3><p>Switch to FLAG mode and tap to pin a tile. Pins keep you from digging doom and lower the Gloom counter. A wrong pin hides safe stone, so clear it and count again.</p></div>
+      <div class="panel"><span class="num">3</span><h3>Spend Sonar</h3><p>When counting stalls, tap SONAR. It opens a hidden safe tile beside your open ground, then floods the area. Sonar never hits gloom — but every charge is precious.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fair" class="wrap">
+  <div class="split">
+    <div class="copy">
+      <span class="eyebrow">The promise</span>
+      <h3>NO GUESSES. EVER.</h3>
+      <p>Before you see a vault, an internal solver proves it can be finished with simple counting and the global gloom count alone. Boards that would need a lucky guess are thrown away before the run begins.</p>
+      <p>The first dig always opens a safe patch, and every opening leaves hidden safe stone so the puzzle never solves itself. If the count stalls anyway, you have a choice: spend Sonar or pin deeper.</p>
+      <div class="stat-row">
+        <div class="stat"><b>9</b><span>Vaults</span></div>
+        <div class="stat"><b>100%</b><span>No-guess</span></div>
+        <div class="stat"><b>3</b><span>Delvers</span></div>
+        <div class="stat"><b>0</b><span>Guesses</span></div>
+      </div>
+    </div>
+    <div class="phone"><img src="web/shots/shot-02.jpg" alt="Act I Moss Gate board with revealed numbers and covered stone"></div>
+  </div>
+</section>
+
+<section id="relics">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Builds</div>
+      <h2>RELICS SHAPE THE RUN. CHARMS SHAPE THE NEXT.</h2>
+      <p>Clear a vault and pick one of three relics. Stack Sonar charges, absorb the first hit of every Act, or turn clean counting into extra Sparks. Back at the Bench, spend Sparks on permanent Charms for every future descent.</p>
+    </div>
+    <div class="split rev">
+      <div class="copy">
+        <h3>TEN SMALL RULES. BIG SWINGS.</h3>
+        <p>Relics are offered three at a time and only duplicates are excluded from a single offer, so a build can double down. Every relic is useful, and none of them hide the board from you.</p>
+        <div class="relic-grid">
+          <div class="relic"><span>Sonar</span><b>Echo Reed</b> +1 Sonar every vault.</div>
+          <div class="relic"><span>Ward</span><b>Candle Stub</b> First gloom hit each Act costs no Vigil.</div>
+          <div class="relic"><span>Vigil</span><b>Warden's Nail</b> +1 max Vigil and heal 1.</div>
+          <div class="relic"><span>Sparks</span><b>Gilded Pick</b> +25% Sparks from clear rewards.</div>
+        </div>
+        <ul>
+          <li><b>Mira the Cartographer</b> opens every vault with extra safe tiles.</li>
+          <li><b>Bram the Deep Ear</b> starts every vault with an extra Sonar charge.</li>
+          <li><b>Ysolde the Red Thread</b> walks in with one gloom already pinned.</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="web/shots/shot-05.jpg" alt="Reward screen offering Candle Stub, Bone Chisel and Gilded Pick"></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Modes</div>
+      <h2>THE DESCENT. THE DAILY. THE BENCH.</h2>
+      <p>Every run is short enough for a commute and deep enough to plan a dozen moves ahead.</p>
+    </div>
+    <div class="modes">
+      <div class="panel"><h3>Wager Descent</h3><p>Three Acts of three vaults: The Shallows, The Undertow and The Sunken Crown. Each Act ends in a named Warden vault. Clear all nine and the lantern burns clean.</p><small>Relics + Charms + Delver choice</small></div>
+      <div class="panel"><h3>Daily Descent</h3><p>One date-seeded descent shared by every player. Charms are off for everyone. Finish to bank a streak day and chase the daily Renown best.</p><small>Fair, bare and identical for all</small></div>
+      <div class="panel"><h3>Lantern Bench</h3><p>Six permanent Charms with up to four ranks. Buy them with Sparks earned in any mode. They apply to Wager descents, never to the Daily.</p><small>Long-term goals that reward clean counts</small></div>
+    </div>
+    <div class="relic-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="relic"><span>Act I · 7×7</span><b>The Shallows</b>7–9 gloom · Moss Gate to Toll-Keeper's Lock.</div>
+      <div class="relic"><span>Act II · 8×8</span><b>The Undertow</b>10–12 gloom · Bell Cistern to Bell-Warden's Lock.</div>
+      <div class="relic"><span>Act III · 8×8</span><b>The Sunken Crown</b>12–14 gloom · Last Stair to The Sunken Crown.</div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>THE VAULTS IN DEEP SEA AND GOLD.</h2>
+      <p>Deep navy stone, lantern gold, teal Sonar and violet Act III. Built for one thumb, small boards and big deductions.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="web/shots/shot-01.jpg" alt="Lantern Depths title screen"><figcaption>Lantern Depths · Title</figcaption></figure>
+      <figure><img src="web/shots/shot-02.jpg" alt="Act I Moss Gate board"><figcaption>Act I · Moss Gate</figcaption></figure>
+      <figure><img src="web/shots/shot-03.jpg" alt="Flag mode with gloom pinned"><figcaption>Flag mode · Pin the gloom</figcaption></figure>
+      <figure><img src="web/shots/shot-04.jpg" alt="Act III Crown Antechamber board"><figcaption>Act III · Crown Antechamber</figcaption></figure>
+      <figure><img src="web/shots/shot-05.jpg" alt="Reward choice with three relics"><figcaption>Vault clear · Pick a relic</figcaption></figure>
+      <figure><img src="web/shots/shot-06.jpg" alt="Choose your delver screen"><figcaption>Choose your Delver</figcaption></figure>
+      <figure><img src="web/shots/shot-07.jpg" alt="Lantern Bench charm upgrades"><figcaption>Lantern Bench · Charms</figcaption></figure>
+      <figure><img src="web/shots/shot-08.jpg" alt="Daily Descent screen"><figcaption>Daily Descent</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>ONE MORE COUNT. ONE MORE VAULT.</h2>
+  <p>Lantern Depths is a complete premium game: no ads, no in-app purchases, no accounts, no tracking. Everything is unlocked by playing, and the vaults are always fair.</p>
+  <a class="btn primary" href="support.html">Read the rules and support</a>
+</section>
+
+<footer><div class="wrap">
+  <span>Lantern Depths · v1.0 · iPhone &amp; iPad · Offline · No in-app purchases</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+</div></footer>
+</body>
+</html>

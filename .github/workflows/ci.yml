@@ -1,0 +1,82 @@
+name: lanterndepths-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb wget unzip python3-pip
+          python3 -m pip install --quiet pillow
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Verify project config and main-scene boot
+        run: |
+          grep -q 'run/main_scene="res://scenes/LanternDepths.tscn"' project.godot
+          grep -q 'import_etc2_astc=true' project.godot
+          grep -q 'window/handheld/orientation=1' project.godot
+          test -f export_presets.cfg
+          grep -q 'com.lixing.lanterndepths' export_presets.cfg
+          grep -q 'targeted_device_family=0' export_presets.cfg
+          grep -q 'application/export_project_only=true' export_presets.cfg
+          timeout 25 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 3 || test $? -eq 124
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Rules, save-state and balance tests
+        run: |
+          timeout 180 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_rules.gd
+          timeout 120 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_state.gd
+          timeout 260 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_balance.gd
+
+      - name: UI smoke (all menus, run loop, reward, pause, bench, daily, settings)
+        run: |
+          xvfb-run -a -s "-screen 0 720x1280x24" \
+            timeout 220 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x640 \
+            --audio-driver Dummy --script tests/smoke_ui.gd -- --capture
+
+      - name: Render app icon and captures (semantic pose checks)
+        run: |
+          python3 tools/make_icon.py
+          test -f assets/icon.png
+          mkdir -p shots
+          LANTERN_SHOT_DIR="$PWD/shots" xvfb-run -a -s "-screen 0 720x1280x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd -- --capture
+          test "$(ls shots/*.png | wc -l)" -eq 23 || { echo "shots wrong count"; exit 1; }
+
+      - name: Compose App Store frames (8 iPhone + 8 iPad)
+        run: python3 tools/make_store_shots.py shots store
+
+      - name: Validate copy, contrast, accessibility simulations and Pages bundle
+        run: |
+          python3 tools/check_copy.py
+          python3 tools/check_contrast.py
+          python3 tools/check_pages.py
+
+      - name: Upload screenshots, store frames and accessibility report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lanterndepths-shots
+          path: |
+            shots/*.png
+            store/*.png
+            docs/accessibility_simulations.png
+            docs/contrast_report.json
+          if-no-files-found: error

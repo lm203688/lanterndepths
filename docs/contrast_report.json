@@ -1,0 +1,247 @@
+{
+  "contrast": [
+    {
+      "pair": "ivory text on backdrop",
+      "fg": "#f2ead8",
+      "bg": "#071018",
+      "ratio": 16.0,
+      "min": 4.5
+    },
+    {
+      "pair": "muted text on panel",
+      "fg": "#9ab0bc",
+      "bg": "#0b1a26",
+      "ratio": 7.82,
+      "min": 4.5
+    },
+    {
+      "pair": "gold accent on backdrop",
+      "fg": "#ffc857",
+      "bg": "#071018",
+      "ratio": 12.45,
+      "min": 4.5
+    },
+    {
+      "pair": "coral danger on backdrop",
+      "fg": "#ff6b6b",
+      "bg": "#071018",
+      "ratio": 6.9,
+      "min": 4.0
+    },
+    {
+      "pair": "teal accent on backdrop",
+      "fg": "#4fd1c5",
+      "bg": "#071018",
+      "ratio": 10.27,
+      "min": 4.5
+    },
+    {
+      "pair": "violet accent on backdrop",
+      "fg": "#c084fc",
+      "bg": "#071018",
+      "ratio": 7.25,
+      "min": 4.5
+    },
+    {
+      "pair": "dark text on gold button",
+      "fg": "#17120a",
+      "bg": "#ffc857",
+      "ratio": 12.11,
+      "min": 4.5
+    },
+    {
+      "pair": "dark text on teal button",
+      "fg": "#062226",
+      "bg": "#4fd1c5",
+      "ratio": 8.9,
+      "min": 4.5
+    },
+    {
+      "pair": "ivory text on panel",
+      "fg": "#f2ead8",
+      "bg": "#0b1a26",
+      "ratio": 14.74,
+      "min": 4.5
+    },
+    {
+      "pair": "tile number 1 on revealed tile",
+      "fg": "#4fd1c5",
+      "bg": "#0b1823",
+      "ratio": 9.63,
+      "min": 3.0
+    },
+    {
+      "pair": "tile number 2 on revealed tile",
+      "fg": "#6ea8fe",
+      "bg": "#0b1823",
+      "ratio": 7.44,
+      "min": 3.0
+    },
+    {
+      "pair": "tile number 3 on revealed tile",
+      "fg": "#c084fc",
+      "bg": "#0b1823",
+      "ratio": 6.8,
+      "min": 3.0
+    },
+    {
+      "pair": "tile number 4 on revealed tile",
+      "fg": "#ff8a4c",
+      "bg": "#0b1823",
+      "ratio": 7.69,
+      "min": 3.0
+    },
+    {
+      "pair": "tile number 5 on revealed tile",
+      "fg": "#ffc857",
+      "bg": "#0b1823",
+      "ratio": 11.68,
+      "min": 3.0
+    },
+    {
+      "pair": "covered tile mark on cover",
+      "fg": "#8fc7d8",
+      "bg": "#1c3d50",
+      "ratio": 6.18,
+      "min": 2.6
+    }
+  ],
+  "simulations": [
+    {
+      "mode": "grayscale",
+      "frame": "03_run_first_vault",
+      "file": "docs/a11y_sims/grayscale_03_run_first_vault.png",
+      "mean_luma": 36.3,
+      "std_luma": 34.7
+    },
+    {
+      "mode": "grayscale",
+      "frame": "06_run_act2",
+      "file": "docs/a11y_sims/grayscale_06_run_act2.png",
+      "mean_luma": 36.8,
+      "std_luma": 35.2
+    },
+    {
+      "mode": "grayscale",
+      "frame": "08_reward",
+      "file": "docs/a11y_sims/grayscale_08_reward.png",
+      "mean_luma": 31.2,
+      "std_luma": 25.7
+    },
+    {
+      "mode": "grayscale",
+      "frame": "10_result_victory",
+      "file": "docs/a11y_sims/grayscale_10_result_victory.png",
+      "mean_luma": 41.7,
+      "std_luma": 49.1
+    },
+    {
+      "mode": "grayscale",
+      "frame": "12_bench",
+      "file": "docs/a11y_sims/grayscale_12_bench.png",
+      "mean_luma": 32.8,
+      "std_luma": 23.6
+    },
+    {
+      "mode": "grayscale",
+      "frame": "16_daily",
+      "file": "docs/a11y_sims/grayscale_16_daily.png",
+      "mean_luma": 38.6,
+      "std_luma": 43.9
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "03_run_first_vault",
+      "file": "docs/a11y_sims/deuteranopia_03_run_first_vault.png",
+      "mean_luma": 34.9,
+      "std_luma": 34.1
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "06_run_act2",
+      "file": "docs/a11y_sims/deuteranopia_06_run_act2.png",
+      "mean_luma": 35.4,
+      "std_luma": 34.6
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "08_reward",
+      "file": "docs/a11y_sims/deuteranopia_08_reward.png",
+      "mean_luma": 30.1,
+      "std_luma": 25.7
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "10_result_victory",
+      "file": "docs/a11y_sims/deuteranopia_10_result_victory.png",
+      "mean_luma": 40.6,
+      "std_luma": 49.1
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "12_bench",
+      "file": "docs/a11y_sims/deuteranopia_12_bench.png",
+      "mean_luma": 31.5,
+      "std_luma": 23.6
+    },
+    {
+      "mode": "deuteranopia",
+      "frame": "16_daily",
+      "file": "docs/a11y_sims/deuteranopia_16_daily.png",
+      "mean_luma": 37.0,
+      "std_luma": 42.8
+    },
+    {
+      "mode": "protanopia",
+      "frame": "03_run_first_vault",
+      "file": "docs/a11y_sims/protanopia_03_run_first_vault.png",
+      "mean_luma": 37.9,
+      "std_luma": 34.8
+    },
+    {
+      "mode": "protanopia",
+      "frame": "06_run_act2",
+      "file": "docs/a11y_sims/protanopia_06_run_act2.png",
+      "mean_luma": 38.3,
+      "std_luma": 35.2
+    },
+    {
+      "mode": "protanopia",
+      "frame": "08_reward",
+      "file": "docs/a11y_sims/protanopia_08_reward.png",
+      "mean_luma": 32.4,
+      "std_luma": 25.3
+    },
+    {
+      "mode": "protanopia",
+      "frame": "10_result_victory",
+      "file": "docs/a11y_sims/protanopia_10_result_victory.png",
+      "mean_luma": 41.7,
+      "std_luma": 45.7
+    },
+    {
+      "mode": "protanopia",
+      "frame": "12_bench",
+      "file": "docs/a11y_sims/protanopia_12_bench.png",
+      "mean_luma": 34.0,
+      "std_luma": 23.3
+    },
+    {
+      "mode": "protanopia",
+      "frame": "16_daily",
+      "file": "docs/a11y_sims/protanopia_16_daily.png",
+      "mean_luma": 40.3,
+      "std_luma": 45.3
+    }
+  ],
+  "frames": [
+    "03_run_first_vault",
+    "06_run_act2",
+    "08_reward",
+    "10_result_victory",
+    "12_bench",
+    "16_daily"
+  ],
+  "min_text_contrast": 7.25,
+  "passed": true
+}

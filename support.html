@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support — Lantern Depths</title>
+<style>
+  @font-face { font-family:"Lantern Lato"; src:url("assets/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Lantern Lato"; src:url("assets/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  :root { --bg:#071018; --gold:#ffc857; --ivory:#f2ead8; --muted:#9ab0bc; --line:rgba(255,200,87,.22); --teal:#4fd1c5; --coral:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 80% 0%, rgba(79,209,197,.14), transparent 65%), linear-gradient(180deg,#071018,#123040 55%,#071018); color:var(--ivory); font-family:"Lantern Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(7,16,24,.86); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.08em; color:var(--ivory); }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  .brand small { display:block; color:var(--gold); font-size:10px; letter-spacing:.22em; }
+  nav { margin-left:auto; display:flex; gap:16px; font-size:13px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+  nav a { color:var(--muted); }
+  main { padding:48px 0 64px; }
+  .kicker { color:var(--teal); font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+  h1 { margin:8px 0 8px; font-size:clamp(34px,6vw,52px); line-height:1.05; color:#fff6e4; }
+  .lead { color:#cfe0e6; font-size:17px; margin:0 0 26px; }
+  .contact { border:1px solid rgba(79,209,197,.55); background:rgba(12,36,40,.6); border-radius:16px; padding:20px 22px; margin:0 0 22px; }
+  .contact b { display:block; color:#bdf4ea; font-size:14px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { border:1px solid var(--line); background:rgba(12,28,40,.8); border-radius:16px; padding:20px 22px; }
+  h2 { margin:0 0 8px; font-size:19px; color:var(--gold); }
+  p, li { color:#cfe0e6; font-size:15px; } p { margin:0 0 8px; }
+  ul { margin:6px 0 0; padding-left:20px; } li { margin-bottom:6px; }
+  .kbd { display:inline-block; border:1px solid var(--line); border-radius:7px; padding:1px 7px; font-size:12px; color:#ffe6a8; background:rgba(255,200,87,.08); font-weight:700; }
+  h2.big { font-size:24px; margin:36px 0 14px; color:#fff6e4; }
+  footer { border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="web/icon.png" alt="Lantern Depths icon"><span>LANTERN DEPTHS<small>NO-GUESS VAULT ROGUELITE</small></span></a><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main><div class="wrap">
+  <div class="kicker">Support</div>
+  <h1>Need a steadier light?</h1>
+  <p class="lead">Lantern Depths is a solo offline game. If something feels wrong, start here — most answers are one deduction away.</p>
+  <div class="contact"><b>Email support</b><a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a><p style="margin-top:6px;margin-bottom:0;">Please include your iPhone or iPad model, iOS version and a short description of what happened. We usually reply within two business days.</p></div>
+
+  <div class="grid">
+    <div class="card"><h2>How do I play?</h2><p>Tap a covered tile to dig. Numbers count the gloom touching that tile. Switch to <span class="kbd">FLAG</span> to pin suspected gloom, then return to <span class="kbd">DIG</span>. When counting stalls, tap <span class="kbd">SONAR</span> for a guaranteed safe opening.</p></div>
+    <div class="card"><h2>What does Sonar do?</h2><p>Sonar opens a hidden safe tile beside your most open ground, then floods the area. It never hits gloom. You get one charge per vault, plus bonuses from Bram, Echo Horn and Echo Reed.</p></div>
+    <div class="card"><h2>Why can I never lose to a guess?</h2><p>Every vault is built and then checked by a counting solver before you see it. If a board would need a blind guess, it is discarded and rebuilt. That is the no-guess promise.</p></div>
+    <div class="card"><h2>What are Vigils and gloom hits?</h2><p>You start each descent with 3 Vigils. Digging a gloom tile costs one Vigil unless a Ward absorbs it. Lose all Vigils and the descent ends. Warden's Nail raises your maximum, and Tide Bell heals on a clear.</p></div>
+    <div class="card"><h2>How do I unlock Bram and Ysolde?</h2><p>Bram unlocks the first time you reach Act II in a Wager descent. Ysolde unlocks after your first full victory through all nine vaults. Progress is stored locally on your device.</p></div>
+    <div class="card"><h2>What are Sparks and Charms?</h2><p>Every descent banks Sparks. Spend them at the Lantern Bench on six permanent Charms. Charms apply to Wager descents only; Daily Descent is always bare.</p></div>
+    <div class="card"><h2>How does Daily Descent work?</h2><p>Every player gets the same date-seeded vaults each local day. Finish a descent to bank a streak day. Replaying the same day can improve your best Renown, but does not add another streak day.</p></div>
+    <div class="card"><h2>I lost my progress</h2><p>Lantern Depths saves to the app's private local storage. Deleting the app or resetting the device removes progress. There is no cloud save and no account to restore from. You can erase progress in <span class="kbd">SETTINGS</span>.</p></div>
+    <div class="card"><h2>Text is small or motion bothers me</h2><p>Open <span class="kbd">SETTINGS</span> and try <b>Larger Text</b>, <b>High Contrast</b> or <b>Reduce Motion</b>. Music and sound effects can be switched off at any time.</p></div>
+    <div class="card"><h2>Does the game work offline?</h2><p>Yes. Lantern Depths is fully playable without a network connection. It has no ads, no in-app purchases and no analytics.</p></div>
+    <div class="card"><h2>Reporting a bug</h2><p>Email <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a> with the Act, vault name and what you expected to happen. Screenshots help a lot.</p></div>
+    <div class="card"><h2>Where is my score saved?</h2><p>Best Renown, best-by-Delver, total vaults, flawless vaults and Daily Descent history are all stored in the same local save file. <span class="kbd">CODEX</span> on the title screen shows everything.</p></div>
+  </div>
+
+  <h2 class="big">Quick rules reference</h2>
+  <div class="card">
+    <ul>
+      <li><b>Board:</b> Act I is 7&times;7 with 7–9 gloom. Acts II and III are 8&times;8 with 10–12 and 12–14 gloom. Each Act has three vaults.</li>
+      <li><b>Controls:</b> <span class="kbd">DIG</span> reveals a tile. <span class="kbd">FLAG</span> pins or unpins gloom. <span class="kbd">SONAR</span> opens a safe tile beside your ground.</li>
+      <li><b>Vigil:</b> 3 base Vigil. Candle Stub absorbs the first hit of each Act; Ward Polish absorbs the first hit of the run.</li>
+      <li><b>Delvers:</b> Mira (extra opening tiles), Bram (+1 Sonar per vault), Ysolde (one gloom pinned at the start of every vault).</li>
+      <li><b>Scoring:</b> +1 Renown per safe tile, plus vault clear bonuses and relic bonuses. Flawless vaults pay extra Sparks.</li>
+    </ul>
+  </div>
+
+  <div class="contact" style="border-color:rgba(255,200,87,.5);background:rgba(255,200,87,.06);"><b>App Store review note</b><p style="margin-bottom:0;">Lantern Depths is a single-player offline game. No login, purchase or network access is required to reach all content. Settings, Daily Descent, Lantern Bench, Codex and all three Acts are available from the title screen.</p></div>
+</div></main>
+<footer><div class="wrap"><span>Lantern Depths · v1.0 · iPhone &amp; iPad · Offline</span><span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
