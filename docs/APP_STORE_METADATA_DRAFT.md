@@ -2,8 +2,9 @@
 
 All fields English-only. Source copy also lives in `scripts/data.gd` (`METADATA_COPY`).
 
-- **App name:** Lantern Depths (14 chars)
+- **App name:** Lantern Depths: No Guess (24 chars; plain "Lantern Depths" was already reserved on the App Store)
 - **Subtitle:** No-guess vault roguelite (24 chars)
+- **App Apple ID:** 6851038976
 - **Bundle ID:** com.lixing.lanterndepths
 - **SKU:** lanterndepths-ios-001
 - **Primary category:** Games → Puzzle
